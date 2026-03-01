@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '../ui/button';
@@ -16,6 +16,12 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { signIn } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+
+  const justRegistered = searchParams.get('registered') === 'true';
+  const passwordReset = searchParams.get('password-reset') === 'true';
+  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,7 +31,7 @@ const Login = () => {
     try {
       const { error } = await signIn(email, password);
       if (error) throw error;
-      navigate('/');
+      navigate(from, { replace: true });
     } catch (err: any) {
       setError(err.message || 'Failed to sign in');
     } finally {
@@ -59,6 +65,22 @@ const Login = () => {
           </CardHeader>
           
           <CardContent>
+            {justRegistered && (
+              <Alert className="mb-4 bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <AlertDescription>
+                  Account created successfully! Please check your email to confirm your account, then sign in.
+                </AlertDescription>
+              </Alert>
+            )}
+
+            {passwordReset && (
+              <Alert className="mb-4 bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <AlertDescription>
+                  Your password has been reset successfully. Please sign in with your new password.
+                </AlertDescription>
+              </Alert>
+            )}
+
             {error && (
               <Alert className="mb-4 bg-red-50 text-red-800 border border-red-200">
                 <AlertDescription>{error}</AlertDescription>

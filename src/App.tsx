@@ -45,6 +45,12 @@ const Register = lazy(
 const Profile = lazy(
   () => import("./components/auth/Profile"),
 );
+const ForgotPassword = lazy(
+  () => import("./components/auth/ForgotPassword"),
+);
+const ResetPassword = lazy(
+  () => import("./components/auth/ResetPassword"),
+);
 
 function App() {
   return (
@@ -65,6 +71,8 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="/contact" element={<Contact />} />
